@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cadastro de Notas</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="card">
+        <header class="card-header">
+          <h1>Cadastro de Notas</h1>
+          <p class="subtitle">
+            Envie observações e frases — serão gravadas em um arquivo texto.
+          </p>
+        </header>
+
+        <form id="notaForm" action="Anotacoes.php" method="post" novalidate>
+          <label for="nome">Nome do usuário</label>
+          <input
+            id="nome"
+            name="nome"
+            type="text"
+            placeholder="Seu nome"
+            required
+            maxlength="100"
+          />
+
+          <label for="data">Data</label>
+          <input id="data" name="data" type="date" required />
+
+          <label for="notas">Notas (frases, observações etc.)</label>
+          <textarea
+            id="notas"
+            name="notas"
+            rows="6"
+            placeholder="Escreva aqui sua anotação..."
+            required
+            maxlength="3000"
+          ></textarea>
+
+          <!-- Espaço para botões: o nome 'acao' é enviado com o value do botão clicado -->
+          <div class="form-buttons">
+            <button
+              type="submit"
+              name="acao"
+              value="listar"
+              class="btn neutral"
+            >
+              Listar Notas
+            </button>
+            <button
+              type="submit"
+              name="acao"
+              value="salvar"
+              class="btn primary"
+            >
+              Salvar Nota
+            </button>
+          </div>
+        </form>
+
+        <footer class="card-footer">
+          <small
+            >As entradas são salvas no servidor em
+            <code>data/anotacoes.txt</code> — veja observações de segurança no
+            código PHP.</small
+          >
+        </footer>
+      </section>
+    </main>
+  </body>
+</html>
